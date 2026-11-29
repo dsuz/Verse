@@ -6,7 +6,7 @@ address_book := class:
     GetEmail(Name:string)<decides><transacts>:string =
         var Id:int = 0
         var Email:string = ""
-        if (Y := Ids[Name]):
+        if (X := Ids[Name]):
             set Id = X
             if (Y := Emails[Id]):
                 set Email = Y
@@ -23,7 +23,7 @@ Main(Args:[]string, Env:[string]string)<suspends>:void =
             if (Email.Length > 0):
                 Print("{Name} のメールアドレスは {Email} です")
             else:
-                Print("メールアドレスが登録されていません")
+                Print("{Name} のメールアドレスは登録されていません")
         else:
-            Print("名前が登録されていません")
+            Print("{Name} は名前が登録されていません")
     
