@@ -9,7 +9,7 @@ monster := class<unique>:
 comparable_container(t:subtype(comparable)) := class:
     var Items:[]t = array{}
 
-    RemoveFirst(ToRemove:t)<decides><transacts>:[]t =
+    RemoveFirst(ToRemove:t)<decides><transacts>:comparable_container(t) =
         var IsRemoved:logic = false
         var NewItems:[]t = array{}
 
@@ -21,7 +21,7 @@ comparable_container(t:subtype(comparable)) := class:
         
         # set Items = NewItems # 元のコンテナは変えない
         IsRemoved?
-        NewItems
+        comparable_container(t){Items := NewItems}
 
 GetArrayString(Arr:[]int):string = 
     var Msg:string = ""
@@ -38,13 +38,15 @@ Main(Args:[]string, Env:[string]string)<suspends>:void =
     
     # 成功するパターン
     if (RemovedContainer := MyContainer.RemoveFirst[5]):
-        Print(GetArrayString(RemovedContainer))
+        Print("Before: " + GetArrayString(MyContainer.Items))
+        Print("After:  " + GetArrayString(RemovedContainer.Items))
     else:
         Print("Fail")
 
     # 失敗するパターン
     if (RemovedContainer := MyContainer.RemoveFirst[3]):
-        Print(GetArrayString(RemovedContainer))
+        Print("Before: " + GetArrayString(MyContainer.Items))
+        Print("After: " + GetArrayString(RemovedContainer.Items))
     else:
         Print("Fail")
     
