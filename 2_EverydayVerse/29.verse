@@ -11,12 +11,11 @@ monster := class:
 
 boss_monster := class(monster):
     DoubleGold():void =
-        set Gold*= 2
+        set Gold *= 2
 
     # これはコンパイルエラーになる（Ex が private だから）
     #DoubleExp():void =
     #    set Ex *= 2
-
 
 Main(Args:[]string, Env:[string]string)<suspends>:void =
     Monster:monster = monster{}
